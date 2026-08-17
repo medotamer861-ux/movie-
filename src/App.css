@@ -1,0 +1,428 @@
+:root {
+  --bg: #0b0b0f;
+  --bg-alt: #111117;
+  --card: #16151d;
+  --card-border: #2a2833;
+  --gold: #e8b34c;
+  --gold-dim: #a97f34;
+  --crimson: #a12142;
+  --crimson-bright: #d43a5f;
+  --cream: #f3ecdf;
+  --muted: #96909f;
+  --green: #7fd39a;
+}
+
+/* Marquee header */
+.marquee {
+  padding: 48px 0 32px;
+  text-align: center;
+  position: relative;
+}
+.marquee-bulbs {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.bulb {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 8px 2px rgba(232, 179, 76, 0.7);
+  animation: flicker 2.4s infinite ease-in-out;
+}
+.bulb:nth-child(odd) {
+  animation-delay: 0.4s;
+}
+.bulb:nth-child(3n) {
+  animation-delay: 0.9s;
+}
+@keyframes flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+.marquee h1 {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: clamp(2.6rem, 6vw, 4.2rem);
+  letter-spacing: 0.08em;
+  margin: 0;
+  color: var(--cream);
+  text-shadow: 0 0 24px rgba(232, 179, 76, 0.25);
+}
+.marquee p {
+  color: var(--muted);
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  margin-top: 6px;
+}
+
+/* Ticket booth form */
+.booth {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: 26px 28px 24px;
+  margin-bottom: 44px;
+  position: relative;
+  overflow: hidden;
+}
+.booth::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: repeating-linear-gradient(90deg, var(--gold) 0 14px, transparent 14px 22px);
+  opacity: 0.55;
+}
+.booth-label {
+  font-family: "Bebas Neue", sans-serif;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  font-size: 1.1rem;
+  margin: 0 0 18px;
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr auto;
+  gap: 14px;
+  align-items: end;
+}
+@media (max-width: 800px) {
+  .form-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.field label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.field input[type="text"],
+.field select {
+  background: var(--bg-alt);
+  border: 1px solid var(--card-border);
+  color: var(--cream);
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.field input[type="text"]:focus,
+.field select:focus {
+  border-color: var(--gold);
+}
+.star-picker {
+  display: flex;
+  gap: 3px;
+  font-size: 1.25rem;
+  cursor: pointer;
+  /* user-select: none; */
+}
+.star-picker span {
+  color: #3a3742;
+  transition: color 0.1s;
+}
+.star-picker span.filled {
+  color: var(--gold);
+}
+.btn {
+  border: none;
+  border-radius: 8px;
+  padding: 11px 20px;
+  font-family: "Bebas Neue", sans-serif;
+  letter-spacing: 0.06em;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.12s, filter 0.12s;
+}
+.btn:active {
+  transform: scale(0.96);
+}
+.btn-primary {
+  background: var(--gold);
+  color: #1a1408;
+}
+.btn-primary:hover {
+  filter: brightness(1.1);
+}
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--card-border);
+  color: var(--muted);
+}
+.btn-ghost:hover {
+  color: var(--cream);
+  border-color: var(--muted);
+}
+.form-actions {
+  display: flex;
+  gap: 8px;
+}
+.error-msg {
+  color: var(--crimson-bright);
+  font-size: 0.8rem;
+  margin: 10px 0 0;
+}
+
+/* Section label */
+.section-label {
+  font-family: "Bebas Neue", sans-serif;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-size: 1rem;
+  margin: 0 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-label::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--card-border);
+}
+
+/* Movie grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 22px;
+  margin-bottom: 44px;
+}
+.empty {
+  color: var(--muted);
+  text-align: center;
+  padding: 30px 10px;
+  border: 1px dashed var(--card-border);
+  border-radius: 12px;
+  font-size: 0.9rem;
+}
+
+/* Ticket card */
+.ticket {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.15s, border-color 0.15s;
+}
+.ticket:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold-dim);
+}
+.ticket::before,
+.ticket::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background: var(--bg);
+  border-radius: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.ticket::before {
+  left: -8px;
+}
+.ticket::after {
+  right: -8px;
+}
+
+.ticket-top {
+  padding: 18px 20px 14px;
+  border-bottom: 1px dashed var(--card-border);
+}
+.ticket-title {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 1.5rem;
+  letter-spacing: 0.03em;
+  margin: 0 0 6px;
+  color: var(--cream);
+}
+.ticket-genre {
+  display: inline-block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  background: rgba(232, 179, 76, 0.1);
+  border: 1px solid rgba(232, 179, 76, 0.3);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+.ticket-stars {
+  margin-top: 10px;
+  color: var(--gold);
+  font-size: 1.05rem;
+  letter-spacing: 2px;
+}
+.ticket-stars .empty-star {
+  color: #3a3742;
+}
+
+.ticket-bottom {
+  padding: 14px 20px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.status-pill {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+.status-want {
+  background: rgba(161, 33, 66, 0.15);
+  color: var(--crimson-bright);
+  border: 1px solid rgba(161, 33, 66, 0.4);
+}
+.status-watched {
+  background: rgba(127, 211, 154, 0.12);
+  color: var(--green);
+  border: 1px solid rgba(127, 211, 154, 0.35);
+}
+.card-actions {
+  display: flex;
+  gap: 6px;
+}
+.icon-btn {
+  background: var(--bg-alt);
+  border: 1px solid var(--card-border);
+  color: var(--muted);
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: color 0.12s, border-color 0.12s;
+}
+.icon-btn:hover {
+  color: var(--cream);
+  border-color: var(--gold-dim);
+}
+.icon-btn.danger:hover {
+  color: var(--crimson-bright);
+  border-color: var(--crimson-bright);
+}
+
+/* Watched stamp */
+.watched-card {
+  opacity: 0.72;
+}
+.watched-card .ticket-title {
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-color: rgba(150, 144, 159, 0.5);
+}
+.stamp {
+  position: absolute;
+  top: 14px;
+  right: -30px;
+  background: rgba(127, 211, 154, 0.15);
+  border: 2px solid var(--green);
+  color: var(--green);
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  padding: 3px 34px;
+  transform: rotate(28deg);
+  pointer-events: none;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.78rem;
+  margin-top: 20px;
+  letter-spacing: 0.03em;
+} /* 👇 رابط المشاهدة */
+.ticket-bottom {
+  padding: 14px 20px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ticket-bottom-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.watch-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  background: linear-gradient(135deg, #e8b34c 0%, #d49a2a 100%);
+  color: #0b0b0f;
+  text-decoration: none;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  transition: all 0.2s ease;
+  border: 1px solid rgba(232, 179, 76, 0.3);
+}
+
+.watch-link-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(232, 179, 76, 0.3);
+  background: linear-gradient(135deg, #f0c45a 0%, #e8b34c 100%);
+}
+
+/* لو الفيلم Watched */
+.watched-card .watch-link-btn {
+  background: rgba(127, 211, 154, 0.15);
+  color: var(--green);
+  border-color: rgba(127, 211, 154, 0.3);
+}
+
+.watched-card .watch-link-btn:hover {
+  background: rgba(127, 211, 154, 0.25);
+  box-shadow: 0 0 20px rgba(127, 211, 154, 0.2);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .ticket-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .ticket-bottom-left {
+    width: 100%;
+    justify-content: space-between;
+  }
+  
+  .card-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
